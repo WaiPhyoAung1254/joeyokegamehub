@@ -43,10 +43,11 @@ export default function Home() {
   const [session, setSession] = useState<Session | null>(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   
-  const [activeTab, setActiveTab] = useState("Home"); 
+  // 🎯 Website သို့ ဝင်သည်နှင့် GamesTab (Explore) ကို တိုက်ရိုက် ပြသရန် Default activeTab ကို "Explore" ပြောင်းထားပါသည်
+  const [activeTab, setActiveTab] = useState("Explore"); 
   
   const [userPoints, setUserPoints] = useState<number>(0);
-  const [userGems, setUserGems] = useState<number>(0); // 💎 Initialized to 0 (dynamic)
+  const [userGems, setUserGems] = useState<number>(0);
   const [myUserId, setMyUserId] = useState<string | null>(null);
   
   const [rankData, setRankData] = useState<RankData | null>(null);
@@ -126,7 +127,7 @@ export default function Home() {
 
     if (data) {
       setUserPoints(data.points ?? 0);
-      setUserGems(data.gems ?? 0); // 💎 Fetch live gems from DB
+      setUserGems(data.gems ?? 0);
 
       const matches = data.total_matches ?? 0;
       const wins = data.total_wins ?? 0;
