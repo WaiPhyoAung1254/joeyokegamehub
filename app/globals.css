@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ☀️ HIGH-CONTRAST LIGHT MODE TOKENS */
+  :root {
+    /* Deeper cool-grey background to frame the white cards */
+    --background: #F5F3EF; 
+    --on-background: #0B0F19;
+    
+    /* Surfaces stay crisp white to create depth */
+    --surface: #FFFFFF; 
+    --on-surface: #0B0F19;
+    --surface-variant: #F1F4F7; 
+    --on-surface-variant: #5A6B82;
+    
+    --surface-container: #FFFFFF;
+    --surface-container-high: #F1F4F7;
+    --surface-container-highest: #E2E6EC;
+    
+    /* 🚨 THE NEON FIX: Split Primary into Background vs Foreground */
+    --primary: #93b700;             /* Solid Buttons stay Neon */
+    --on-primary: #0B0F19;          /* Black text inside buttons */
+    --primary-fg: #4A6B00;          /* Deep, rich green for Icons & Text! */
+    --primary-container: #E5F9C6; 
+    
+    --secondary: #9333EA; 
+    --secondary-container: #F3E8FF;
+    --tertiary-container: rgba(147, 51, 234, 0.1);
+    --surface-tint: #88E000;
+
+    /* ☀️ Light Mode Status Colors */
+    --status-success: #059669;    /* emerald-600 */
+    --status-success-bg: #D1FAE5; /* emerald-100 */
+    
+    --status-warning: #D97706;    /* amber-600 */
+    --status-warning-bg: #FEF3C7; /* amber-100 */
+    
+    --status-error: #E11D48;      /* rose-600 */
+    --status-error-bg: #FFE4E6;   /* rose-100 */
+    
+    --status-info: #2563EB;       /* blue-600 */
+    --status-info-bg: #DBEAFE;    /* blue-100 */
+  }
+
+  /* 🌙 DARK MODE TOKENS */
+  .dark {
+    --background: #070A12; 
+    --on-background: #FFFFFF;
+    
+    --surface: #121824; 
+    --on-surface: #FFFFFF;
+    --surface-variant: #182030; 
+    --on-surface-variant: #8E9BAE;
+    
+    --surface-container: #121824;
+    --surface-container-high: #1E283C;
+    --surface-container-highest: #25324B;
+    
+    --primary: #CCFF00; 
+    --on-primary: #0B0F19;
+    --primary-fg: #CCFF00;          /* In Dark Mode, foreground goes back to Neon! */
+    --primary-container: rgba(136, 224, 0, 0.15); 
+    
+    --secondary: #B259FF; 
+    --secondary-container: rgba(178, 89, 255, 0.15);
+    --tertiary-container: rgba(178, 89, 255, 0.1);
+    --surface-tint: #88E000;
+
+    /* 🌙 Dark Mode Status Colors */
+    --status-success: #34D399;    /* emerald-400 */
+    --status-success-bg: rgba(16, 185, 129, 0.1); /* emerald-500/10 */
+    
+    --status-warning: #FBBF24;    /* amber-400 */
+    --status-warning-bg: rgba(245, 158, 11, 0.1); /* amber-500/10 */
+    
+    --status-error: #FB7185;      /* rose-400 */
+    --status-error-bg: rgba(244, 63, 94, 0.1); /* rose-500/10 */
+    
+    --status-info: #60A5FA;       /* blue-400 */
+    --status-info-bg: rgba(59, 130, 246, 0.1); /* blue-500/10 */
+  }
+}
+
+@layer base {
+  html, body {
+    overscroll-behavior-y: none; 
+    height: 100%;
+    -webkit-overflow-scrolling: touch;
+    -webkit-user-select: none;  
+    -moz-user-select: none;     
+    -ms-user-select: none;      
+    user-select: none;          
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-on-background transition-colors duration-300;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  img {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+  }
+
+  input, textarea {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(204, 255, 0, 0.5); 
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
