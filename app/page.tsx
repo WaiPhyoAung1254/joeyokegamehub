@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
+import { startTransition, useState, useEffect } from "react";
+import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabaseClient";
 
 // 👇 Ranking utilities
@@ -31,8 +31,16 @@ import TicTacToeGame from "../components/games/TicTacToeGame";
 import UnoGame from "../components/games/UnoGame";
 import AuthView from "../components/AuthView";
 
+type RankData = {
+  tier: string;
+  percentile: number;
+  winRate: number;
+  gamesPlayed: number;
+  playtime: string;
+};
+
 export default function Home() {
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   
   const [activeTab, setActiveTab] = useState("Home"); 
@@ -41,7 +49,7 @@ export default function Home() {
   const [userGems, setUserGems] = useState<number>(0); // 💎 Initialized to 0 (dynamic)
   const [myUserId, setMyUserId] = useState<string | null>(null);
   
-  const [rankData, setRankData] = useState<any>(null);
+  const [rankData, setRankData] = useState<RankData | null>(null);
 
   const [playingGame, setPlayingGame] = useState<string | null>(null);
   const [activeMatchId, setActiveMatchId] = useState<string | null>(null);
@@ -51,10 +59,10 @@ export default function Home() {
   useEffect(() => {
     const cachedTheme = localStorage.getItem("app_theme");
     if (cachedTheme === "light") {
-      setIsDarkMode(false);
+      startTransition(() => setIsDarkMode(false));
       document.documentElement.classList.remove("dark");
     } else {
-      setIsDarkMode(true);
+      startTransition(() => setIsDarkMode(true));
       document.documentElement.classList.add("dark");
     }
 
@@ -99,7 +107,7 @@ export default function Home() {
     return () => { supabase.removeChannel(profileChannel); };
   }, [myUserId]);
 
-  const fetchLiveBalance = async (uid: string) => {
+  async function fetchLiveBalance(uid: string) {
     const { data } = await supabase
       .from("profiles")
       .select(`
@@ -129,13 +137,13 @@ export default function Home() {
 
       setRankData({
         tier: isPlacing ? "Unranked" : getRankTier(data.mmr ?? 1000),
-        percentile: null,
+        percentile: 0,
         winRate: Number(winRate),
         gamesPlayed: matches,
         playtime: getHoursPlayed(data.total_playtime_seconds ?? 0)
       });
     }
-  };
+  }
 
   const toggleTheme = () => {
     if (isDarkMode) {
